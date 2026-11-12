@@ -1,0 +1,18 @@
+{
+    "_note": "Settings for Pico Mouse. Each one is explained in README.md. Save this file and the Pico restarts by itself.",
+
+    "joystick_x_pin": "GP26",
+    "joystick_y_pin": "GP27",
+    "left_button_pin": "GP14",
+    "right_button_pin": "GP15",
+    "scroll_button_pin": "GP22",
+
+    "sensitivity": 900,
+    "scroll_speed": 12,
+    "dead_zone": 0.12,
+    "invert_x": false,
+    "invert_y": false,
+
+    "debounce_ms": 20,
+    "status_interval_s": 5
+}
