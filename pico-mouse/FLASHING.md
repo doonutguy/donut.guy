@@ -5,18 +5,19 @@ After that, changing your code is just saving a file onto a USB drive.
 
 ## 1. Install CircuitPython (once)
 
-1. Go to <https://circuitpython.org/board/raspberry_pi_pico/> and download the
-   latest **stable** `.uf2` file.
-   Make sure the page says **Raspberry Pi Pico**. Not "Pico W", not "Pico 2".
-   The wrong file will not start.
+1. Go to <https://circuitpython.org/board/raspberry_pi_pico2_w/> and download
+   the latest **stable** `.uf2` file.
+   Make sure the page says **Raspberry Pi Pico 2 W**. Not "Pico", not "Pico W",
+   not "Pico 2". The wrong file will not start.
 2. Hold down the white **BOOTSEL** button on the Pico. While holding it, plug
    the USB cable into your PC. Then let go.
-3. A drive called **`RPI-RP2`** appears, like a USB stick.
+3. A drive called **`RP2350`** appears, like a USB stick. (Older Picos call it
+   `RPI-RP2`. Same thing.)
 4. Drag the `.uf2` file onto that drive.
 5. The drive disappears and a new one called **`CIRCUITPY`** appears. Done.
 
-No `RPI-RP2` drive? Nine times out of ten the cable is charge-only. Try
-another cable.
+No `RP2350` drive? Nine times out of ten the cable is charge-only. Use a
+Micro-USB cable labelled "data" or "sync".
 
 ## 2. Install the mouse library (once)
 
@@ -72,5 +73,6 @@ Pico. If the Pico's drive ever gets wiped, you lose nothing.
 | Problem | Fix |
 |---|---|
 | `CIRCUITPY` is read-only or acting strange | On Windows, always "Eject" the drive before unplugging. |
-| Pico seems stuck, nothing helps | Start completely fresh: hold BOOTSEL and plug in, drag [`flash_nuke.uf2`](https://datasheets.raspberrypi.com/soft/flash_nuke.uf2) onto `RPI-RP2` (this erases everything on the Pico), then repeat from step 1. |
+| `CIRCUITPY` drive is broken or files are garbled | Start fresh: in Thonny's Shell press Ctrl+C, then type `import storage` Enter, `storage.erase_filesystem()` Enter. This **erases everything on `CIRCUITPY`** (CircuitPython itself stays). Then redo steps 2 and 3. |
+| Pico seems stuck, nothing helps | Hold BOOTSEL, plug in, and drag the CircuitPython `.uf2` onto `RP2350` again (step 1). |
 | The light never turns on | The program hit an error. Open Thonny, choose the *CircuitPython (generic)* interpreter, and read the message in the Shell. |

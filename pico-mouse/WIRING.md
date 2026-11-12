@@ -13,6 +13,7 @@ damage them. The joystick works perfectly on 3.3 volts.
 
 ## Where the pins are
 
+The Pico 2 W has exactly the same pin layout as the original Pico.
 Hold the Pico with the USB plug at the top. Pin 1 is top-left, the numbers go
 down the left side, then back up the right side.
 
@@ -59,6 +60,11 @@ down the left side, then back up the right side.
 A button has two sides. One side goes to a GP pin, the other side goes to GND.
 That is all: **no resistors needed**, the Pico has them built in and the code
 switches them on.
+
+(Pico 2 W note: its chip, the RP2350, has a known bug with its built-in
+"pull-**down**" resistors. This project only uses the built-in "pull-**up**"
+resistors, which work fine. If you copy button code from the internet later,
+prefer the button-to-GND + `Pull.UP` style used here.)
 
 | Button | One side | Other side |
 |---|---|---|

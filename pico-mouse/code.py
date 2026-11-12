@@ -1,6 +1,6 @@
 # code.py - Pico Mouse (first module of Singularity)
 #
-# Turns a Raspberry Pi Pico into a USB mouse:
+# Turns a Raspberry Pi Pico 2 W into a USB mouse:
 #   joystick        -> moves the cursor
 #   two buttons     -> left click / right click
 #   scroll button   -> hold it and push the joystick up/down to scroll

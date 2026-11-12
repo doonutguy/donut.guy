@@ -1,7 +1,11 @@
 # Pico Mouse
 
-A Raspberry Pi Pico (RP2040) that plugs into your PC and acts as a real USB
+A Raspberry Pi Pico 2 W that plugs into your PC and acts as a real USB
 mouse. First module of **Singularity**.
+
+> **New to Python? Start with [`jiggler/`](jiggler/)** — a tiny version with no
+> wiring that just keeps your PC awake, plus a line-by-line lesson
+> ([jiggler/LEARN.md](jiggler/LEARN.md)). Come back here when it makes sense.
 
 - Joystick moves the cursor (with a dead zone, so it never drifts)
 - Two buttons: left click and right click (hold to drag)
@@ -16,17 +20,18 @@ The PC needs **no driver and no software**. To the PC, this is just a mouse.
 
 | Part | Notes |
 |---|---|
-| Raspberry Pi Pico (RP2040) | The plain one, no Wi-Fi needed |
+| Raspberry Pi Pico 2 W | Wi-Fi isn't used yet. A plain Pico or Pico 2 also works with that board's CircuitPython file |
 | Analog joystick module | The common "KY-023" style with 5 pins |
 | 2 push buttons | Any small tactile buttons |
 | Breadboard + jumper wires | |
-| Micro-USB **data** cable | Charge-only cables will not work |
+| Micro-USB **data** cable | Charge-only cables will not work. USB-C to Micro-USB is fine if your PC only has USB-C |
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `code.py` | The program. CircuitPython runs it automatically at power-up. |
+| `code.py` | The joystick mouse program. CircuitPython runs it automatically at power-up. |
+| [`jiggler/`](jiggler/) | Step 0: keep-awake jiggler with a Python lesson. Has its own `code.py`. |
 | `config.json` | Your settings (pins, speed, dead zone...). |
 | `boot.py` | Optional. Opens a second serial port just for the status message. |
 | [`WIRING.md`](WIRING.md) | Which wire goes where. |
